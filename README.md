@@ -1,133 +1,397 @@
-# 📌 Project Title
-
-**One-line summary**  
-이 프로젝트/연구가 무엇인지, 왜 하는지 한 줄로.
+﻿# 효율적인 감염병대응을 위한 권역별 감염병전문병원 선정
 
 ---
 
-## 🧠 1. TL;DR
+## [프로젝트 기본]
 
-- Problem: (무엇을 해결?)
-- Approach: (어떤 방법/핵심 아이디어?)
-- Key Contribution: (내 기여 요약)
-- Main Result: (가장 중요한 성과 1줄)
-
----
-
-## 🔍 2. Motivation & Background
-
-- Why this problem matters  
-- Related context or gap in existing work
+- **Project Title:** 효율적인 감염병대응을 위한 권역별 감염병전문병원 선정
+- **One-line summary:** 코로나19로 인한 음압병실 부족 문제를 바탕으로, 향후 신종 감염병 발생 시 신속 대응이 가능하도록 전국 권역별 감염병전문병원 후보지를 데이터 기반 클러스터링으로 선정
+- **Project Type:** Data Mining/Science + Algorithm/Statistics (군집 분석 기반 입지 선정)
+- **My Role / Key Contribution:**
+  - 데이터 수집(크롤링 제외), 전처리, 탐색적 데이터 분석(EDA) 수행
+  - 권역별 K-means / Mclust 클러스터링 설계 및 구현 (R)
+  - 병원 점수 산정 기준 설계 및 랭킹 코드 작성 (Python)
+  - 조장 역할 및 최종 분석 결과보고서 작성
 
 ---
 
-## 🛠️ 3. Approach
+## [TL;DR]
 
-프로젝트 유형에 따라 선택적으로 구성:
-
-### ✔ ML / DL
-- Model / Architecture  
-- Loss & Optimization  
-- Training strategy / key mechanisms
-
-### ✔ Algorithm / Statistics
-- Formulation / Variables  
-- Objective or statistical model
-
-### ✔ System / Pipeline
-- Architecture Diagram  
-- Data & Control Flow
+- **Problem:** 국내 감염병전문병원은 2021년 기준 4개소에 불과하며, 수도권(인천)·제주 등 주요 권역에 공백이 존재한다. 코로나19 유행으로 음압격리병상이 부족해 확산 방지에 차질이 발생하였다.
+- **Approach:** 전국 226개 시군구별 인구수·감염률·교통지수·생활지수를 변수로 권역별 K-means / Mclust 클러스터링을 수행해 의료·교통 자원 집중 클러스터를 선별한 뒤, 해당 클러스터 내 종합·상급종합병원의 의사수와 격리병상수를 기반으로 점수를 산정하여 권역별 최종 후보 병원을 도출하였다.
+- **Main Result:** 전국 17개 광역시도 권역 각각에서 감염병전문병원 후보 1순위 병원을 선정하였으며, 총인구수–확진자수 간 강한 양의 상관관계(r = 0.8485)를 확인하였다. 또한 후보 병원의 약 53%가 음압병상 점수 10점 미만으로 지방의 음압병상 확보 필요성이 수치로 드러났다.
+- **Keywords:** `감염병전문병원` `K-means` `Mclust` `클러스터링` `음압병상` `의료자원` `권역별 입지선정` `코로나19`
 
 ---
 
-## 📊 4. Results
+## [Motivation & Background]
 
-### ML/Quantitative
+- **Background:**
+  감염병의 예방 및 관리에 관한 법률 시행령 제1조의4에 따라 국가는 권역별 감염병전문병원을 지정·운영할 수 있다. 감염병전문병원은 신종감염병 위기 시 권역 내 중증환자 집중치료, 시도 간 환자 의뢰·회송 체계 관리를 담당한다. 2021년 기준 운영 중인 병원은 조선대학교병원(호남), 순천향대학교부속 천안병원(충청), 양산부산대학교병원(영남), 칠곡경북대학교병원(경북) 4개소이다.
 
-| Method | Metric | Score |
-|--------|--------|-------|
-| Baseline | — | XX |
-| This Work | — | YY |
+- **Why this problem matters:**
+  2016년 질병관리본부 연구용역(충남의대 이석구 교수)에서 인천(수도권)·제주 포함 5개소 이상의 감염병전문병원이 필요하다고 제안하였으나 해당 권역에 여전히 공백이 존재한다. 코로나19 등 신종 감염병 발생 시 음압격리병상 확보 어려움으로 환자의 신속한 치료 및 감염 확산 방지에 차질이 반복적으로 발생하고 있다.
 
-짧게 결과 의미 요약.
+- **Gap in existing work:**
+  기존 입지 선정 방식은 서면·현장조사 중심으로 전국 수백 개 병원을 대상으로 한 정량적·데이터 기반 분석이 부재하였다. 또한 교통 접근성, 생활권, 감염 발생빈도를 동시에 고려하는 통합 지표 설계가 이루어지지 않았다.
 
-### Non-ML/Behavioral
-
-- Time/Latency/Memory comparison
-- Observed patterns or performance shift
+- **Related work:**
+  - 이석구 (충남의대, 2016). 감염병전문병원 설립방안 연구용역 (질병관리본부 의뢰)
+  - 질병관리청 (2020). 『2020년 9월 감염병 관리시설 평가지침』
+  - 질병관리청 (2020). 「감염병관리시설 평가에 관한 고시」 (제2020-7호)
+  - 건강보험심사평가원 (2021). 『국민건강보험 보건의료자원 현황 통계』 (2016~2020)
+  - 한국교통연구원 국가교통DB (2021). 『2019년 기준 교통접근성 지표 – 03. 접근가능시설수』
 
 ---
 
-## 📎 5. Reproduce / Quick Start
+## [Approach]
 
-```bash
-git clone https://github.com/your-user/your-repo.git
-cd your-repo
-pip install -r requirements.txt
+### Data Mining/Science
+
+- **Problem framing:** 비지도 학습 기반 군집(Clustering) 분석으로 감염병전문병원 적합 입지 시군구를 식별하고, 이후 병원 단위 점수 산정·랭킹으로 최종 후보 병원을 도출하는 2단계 파이프라인.
+
+- **Feature / Signal design:**
+
+  | 변수 | 설명 | 출처 |
+  |------|------|------|
+  | `pop` | 시군구 총인구수 | KOSIS 주민등록인구 (~2021.09) |
+  | `infected` | 시군구별 코로나19 누적 확진자수 (2021.11.11 기준) | 보건복지부 코로나19 (크롤링) |
+  | `ratio` | 감염률 = infected / pop | 파생변수 |
+  | `traffic` | 교통지수: 승용차 60분 내 접근 가능한 평균 광역교통시설수 = (철도역수 + 버스터미널수 + 공항수) / 3, 최대 10 | 국가교통DB (2019 기준) |
+  | `live.space` | 생활지수: 승용차 60분 내 접근 가능 교육·의료·판매시설 가중 평균, 최대 10 | 국가교통DB (2019 기준) |
+
+  > 클러스터링 투입 변수: `pop`, `traffic`, `live.space`, `ratio` (4개)
+
+  > 병원 점수 산정 변수: 총의사수, 격리병상수 (건강보험심사평가원 2021.06)
+
+- **Modeling choices:**
+
+  **Step 1 – 입지 클러스터 선정 (R, `kmeans_final.R`)**
+  - 광역시도 단위로 데이터를 분리 후 `scale()` 정규화 적용
+  - **K-means** (`nstart=100`): 시군구 수가 충분해 Elbow Point 식별 가능한 지역에 적용 (서울 k=4, 부산 k=3, 경기 k=7 등)
+  - **Mclust**: Elbow Point k=1로 K-means 적용이 어려운 소규모 광역시(대구·인천·광주·대전·울산)에 보조 적용
+  - 최적 클러스터는 `fviz_nbclust` (Elbow Method)로 k 결정, `mclustBIC` 참고
+  - 선정 기준: 클러스터 중심값 4개 변수(`pop`, `traffic`, `ratio`, `live.space`) 합이 최대인 클러스터 선택
+  - 제주·세종은 자치단체 단위가 2개 이하로 클러스터링 생략, 점수 계산으로 직접 선정
+
+  **Step 2 – 병원 점수 산정 (Python, `병원 후보 뽑기.ipynb`)**
+  - 대상: 종합병원 또는 상급종합병원만 필터링
+  - 점수 산식 (100점 만점):
+
+    | 항목 | 가중치 | 만점 기준 | 산정 방식 |
+    |------|--------|----------|----------|
+    | 시설기준 적합성 (격리병상) | 57.14% | 36병상 | 격리병상수 × 0.5781 (전국 음압병실/격리병실 비율) → 상한 36 |
+    | 근무인력 적정성 (감염 전문의) | 42.86% | 4명 | 총의사수 × 0.008607 (감염관련 전문의 비율) → 상한 4 |
+
+    > 음압병실 비율 ≈ 2342/4051 ≈ 57.81% (건보 통계, 2020)
+    > 감염관련 전문의 비율 = (감염내과 255 + 호흡기내과 446 + 소아감염 53) / 88,877 ≈ 0.8607% (건보 통계, 2020)
+
+- **Validation strategy:**
+  - 기존 감염병전문병원 4개소의 위치를 선정 결과와 비교하여 현 입지의 적절성을 평가
+  - `folium` 지도 마커 시각화로 후보 병원 위치 공간적 검증
+
+- **Interpretability & debugging:**
+  - 4개 변수 중심값의 단순 합산으로 선정 클러스터 결정 → 직관적 해석 가능
+  - 클러스터 번호는 실행마다 랜덤 변동 가능 (K-means 특성) → 중심값 합 기준으로 재식별 필요 (`readme.txt` 주의사항)
+  - `folium` choropleth: 시군구별 확진자수 분포 지도 시각화
+
+- **Business / Product integration:**
+  - 질병관리청 권역 감염병전문병원 신설·지정 정책 기초 데이터로 활용
+  - 신종 감염병 유행 시 1차 대응 병원 후보 목록으로 빠른 의사결정 지원
+
+### ML/DL: 해당 없음
+
+### System/Pipeline: 해당 없음
+
+---
+
+## [Data & Experiment]
+
+- **Dataset type:** 정형 데이터 (CSV, XLSX)
+
+- **Source:**
+
+  | 데이터 | 출처 | 링크 |
+  |--------|------|------|
+  | 시군구별 주민등록인구 | KOSIS 국가통계포털 | https://kosis.kr |
+  | 교통접근성지표 (접근가능시설수) | 한국교통연구원 국가교통DB | https://www.ktdb.go.kr |
+  | 시군구별 코로나19 누적 확진자수 | 보건복지부 코로나19 포털 (크롤링) | http://ncov.mohw.go.kr |
+  | 병원 목록·위치·의사수 | 건강보험심사평가원 공공데이터포털 | https://www.data.go.kr |
+  | 병원 격리병상수 | 건강보험심사평가원 공공데이터포털 | https://www.data.go.kr |
+
+- **Size:** 전국 226개 시군구 × 6개 변수 (`ID`, `subID`, `pop`, `infected`, `traffic`, `live.space`, `ratio`)
+
+- **Label / Target definition:** 없음 (비지도 학습 – 군집 분석)
+
+- **Preprocessing:**
+  - Python (`pandas`): 불필요 컬럼 제거, 데이터프레임 병합 (`df_total_new.csv` 생성)
+  - 코로나19 확진자수: `BeautifulSoup`으로 크롤링 후 수기 오류 수정
+  - e-지방지표 고령인구비율: 행 머리말 중복행 및 '소계' 행 제거
+  - R: `na.omit()` 결측치 제거, `scale()` 지역별 정규화, 결측 스케일값 → 0 치환
+
+- **Leakage checks:** 해당 없음 (비지도 학습; Train/Test 분리 없음)
+
+- **Split:** Train / Val / Test 분리 없음
+
+- **Evaluation protocol:** Elbow Method (`fviz_nbclust`, within‑cluster SS), MclustBIC (보조)
+
+- **Metrics:**
+  - 클러스터 평가: Within-cluster sum of squares (WSS)
+  - 병원 선정: 100점 환산 점수 (시설 57.14pt + 인력 42.86pt)
+
+- **Environment:** Windows (개발 환경), Python 3.x, R (버전 추가 필요: 재현 테스트 후 기재)
+
+- **Frameworks / Libraries:**
+  - Python: `pandas`, `numpy`, `matplotlib`, `seaborn`, `folium`, `json`, `beautifulsoup4`
+  - R: `doParallel`, `factoextra`, `fpc`, `mclust`
+
+- **Reproducibility:**
+  - K-means: `nstart=100` 설정으로 다중 초기값 탐색 → 최적해 안정화
+  - `set.seed()` 고정 없음 (클러스터 번호가 실행마다 바뀔 수 있으나, **선정 클러스터 내부 값은 동일**; `결과/병원선정/readme.txt` 참고)
+  - 재현 시 중심값 4개 변수(`pop`, `traffic`, `ratio`, `live.space`) 합이 최대인 클러스터 번호를 수동으로 확인 후 코드 내 번호 수정 필요
+
+---
+
+## [Results]
+
+### 클러스터링 결과 요약
+
+| 광역시도 | 적용 기법 | 선정 클러스터 내 시군구 |
+|---------|----------|----------------------|
+| 서울특별시 | K-means (k=4) | 노원구, 은평구, 양천구, 강서구, 관악구, 강남구, 송파구, 강동구 |
+| 부산광역시 | K-means (k=3) | 동래구, 북구, 금정구, 강서구, 연제구, 수영구, 사상구, 기장군 |
+| 대구광역시 | Mclust | 달서구 |
+| 인천광역시 | Mclust | 부평구, 미추홀구 |
+| 광주광역시 | Mclust | 광산구 |
+| 대전광역시 | Mclust | 유성구 |
+| 울산광역시 | Mclust | 남구 |
+| 경기도 | K-means (k=7) | 수원시, 성남시, 부천시, 고양시, 남양주시, 용인시, 화성시 |
+| 강원도 | K-means (k=4) | 춘천시, 원주시, 강릉시 |
+| 충청북도 | K-means (k=7) | 청주시 |
+| 충청남도 | K-means (k=4) | 천안시, 아산시 |
+| 전라북도 | K-means (k=4) | 전주시 |
+| 전라남도 | K-means (k=5) | 목포시, 여수시, 순천시 |
+| 경상북도 | K-means (k=5) | 포항시, 구미시 |
+| 경상남도 | K-means (k=4) | 창원시 |
+| 제주특별자치도 | – (클러스터링 생략) | 제주시 |
+| 세종특별자치시 | – (클러스터링 생략) | 세종시 |
+
+### 최종 권역별 후보 병원 1순위
+
+| 광역시도 | 선정 병원명 | 위치 (시군구) | 점수 (100점 만점) |
+|---------|-----------|-------------|----------------|
+| 서울특별시 | 삼성서울병원 | 강남구 | 70.39 |
+| 부산광역시 | 부산광역시의료원 | 연제구 | 28.58 |
+| 대구광역시 | 계명대학교동산병원 | 달서구 | 46.17 |
+| 인천광역시 | 근로복지공단인천병원 | 부평구 | 54.62 |
+| 광주광역시 | 광주보훈병원 | 광산구 | 38.31 |
+| 대전광역시 | 의료법인영훈의료재단유성선병원 | 유성구 | 13.35 |
+| 울산광역시 | 의료법인혜명의료재단울산병원 | 남구 | 4.24 |
+| 경기도 | 현대병원 | 남양주시 | 63.78 |
+| 강원도 | 연세대학교세브란스기독병원 | 원주시 | 77.01 |
+| 충청북도 | 충청대학교병원 | 청주서원구 | 63.01 |
+| 충청남도 | 순천향대학교부속천안병원 | 천안남동구 | 43.37 |
+| 전라북도 | 전북대학교병원 | 전주덕진구 | 47.09 |
+| 전라남도 | 전라남도순천의료원 | 순천시 | 16.43 |
+| 경상북도 | 포항성모병원 | 포항남구 | 16.84 |
+| 경상남도 | 학교법인성균관대학삼성창원병원 | 창원마산회원구 | 35.64 |
+| 제주특별자치도 | 제주대학교병원 | 제주시 | 53.43 |
+| 세종특별자치시 | 세종충남대학교병원 | 세종시 | 15.93 |
+
+> 전체 후보 순위(상위 3개)는 `첨부파일/` 내 각 지역 CSV 파일 참고
+
+### 추가 지표
+
+- 총인구수–확진자수 피어슨 상관계수: **r = 0.8485** (강한 양의 상관관계)
+- 총 150개 후보 병원 중 약 **80개(53%)** 가 음압병상 점수 10점 미만
+
+- **Visualization notes:**
+  - `eda/eda.ipynb`: 시도별 인구수 막대그래프, 시도별 코로나19 확진자수 막대그래프 및 Boxplot, 인구수–확진자수 산점도(추세선 포함), 전국 시군구별 확진자수 Folium Choropleth 지도
+  - `결과/병원선정/병원 후보 뽑기.ipynb`: 클러스터 내 후보 병원 위치 Folium 마커 지도
+  - `eda/folium_present.ipynb`: 기존 감염병전문병원 4개소 위치 Folium 마커 지도 (비교 시각화)
+
+---
+
+## [Discussion]
+
+- **Key observations:**
+  1. 총인구수와 코로나19 확진자수는 강한 양의 상관관계(r = 0.8485)를 가져, 인구 밀집 지역이 감염병 취약 입지 선정의 핵심 기준임을 확인하였다.
+  2. 후보 병원의 약 53%(150개 중 80개)가 음압병상 점수 10점 미만으로, 특히 지방 취약지역의 음압병상 인프라가 심각하게 부족하다.
+  3. 부산 권역 최고점이 28.58점으로 저조하여, 수도권과 지방 간 의료자원 격차가 수치로 확인되었다.
+  4. 기존 4개 감염병전문병원(조선대·순천향·양산부산대·칠곡경북대) 중 일부는 데이터 기반 분석 결과와 일치하지 않는 위치에 있어 현 입지의 재평가 필요성이 제기된다.
+  5. 제주·세종은 행정단위 수가 2개 이하라 클러스터링 대신 점수 계산만으로 직접 선정하였다.
+
+- **Interpretation:**
+  인구와 교통·생활 접근성이 높은 도심 클러스터에 의료자원도 집중되어 있으나, 이러한 지역에 실제로 음압격리 역량을 갖춘 병원이 충분하지 않다는 역설적 결과가 나타났다. 지방의 경우 의료인력과 격리병상 모두 부족한 이중 취약 구조가 드러났다.
+
+- **Trade-offs:**
+  - 점수 산정 단순화(공개 데이터만 활용) vs. 현실 정확도: 음압병실수·감염 전문의수를 비율 추정으로 대체하여 정밀도 낮음
+  - 4개 변수 단순 합산 기준 클러스터 선정 vs. 가중치 설계: 변수 간 중요도 차등을 반영하지 않음
+
+- **Failure cases / surprising results:**
+  - 울산 1순위 병원 점수가 4.24점으로 매우 낮아, 클러스터 내 모든 병원이 감염병 대응 역량 미달임을 시사
+  - K-means는 실행마다 클러스터 번호가 바뀌어 코드 내 번호를 수동으로 재확인해야 하는 불편함 발생
+
+- **What I learned:**
+  1. 데이터 기반 입지 선정에서 공개 데이터만으로는 정확한 시설 역량을 추정하는 데 한계가 있으며, 행정 데이터와 현장 조사의 병행이 필요함을 체감하였다.
+  2. K-means의 무작위성(클러스터 번호 변동)을 통제하려면 `set.seed()` 설정 또는 결과 검증 로직이 필수적임을 배웠다.
+  3. 군집 분석 결과를 지도로 시각화함으로써 분석 결과의 공간적 타당성을 직관적으로 검증할 수 있었다.
+
+---
+
+## [Limitations & Future Work]
+
+- **Limitations:**
+  1. 각 병원의 정확한 음압병상수를 알 수 없어 '전국 음압병실 비율(57.81%)'을 일괄 적용하는 방식으로 추정 — 병원별 실제 값과 괴리 가능
+  2. 감염관련 전문의(감염내과·호흡기내과·소아감염)를 총의사수 비율로 추정 — 병원별 전문과 구성 차이를 반영하지 못함
+  3. 병원 점수 산정에 동선·설계 등 시설 적합성 세부항목(평가지침 기준) 미반영 — 서면·현장조사 없이는 확인 불가
+  4. 감염병 발생빈도 변수로 코로나19 확진자수만 사용 — 다른 법정감염병은 미반영
+  5. K-means `set.seed()` 미설정으로 재현 시 클러스터 번호 수동 확인 필요
+
+- **Future directions:**
+  1. 병원별 음압병상수·감염 전문의수 행정 데이터 확보 후 점수 재산정
+  2. 코로나19 외 결핵·메르스 등 법정감염병 데이터 추가 반영
+  3. 클러스터링 변수별 가중치 최적화 (예: AHP, 전문가 설문 기반)
+  4. 시계열 데이터(인구 변화, 신설 병원 등) 반영한 갱신 가능한 파이프라인 구현
+  5. `set.seed()` 고정 및 클러스터 자동 선정 로직(최대 중심값 합) 코드화로 완전 재현 가능하도록 개선
+
+- **If I had more time:**
+  - 감염 취약 지역(농·어촌, 고령 인구 밀집 지역)에 가중치를 추가 부여하는 실험
+  - 현재 선정된 17개 후보 병원의 실제 지정 가능성을 보건복지부 기준(종합병원급 이상, 격리병동 신축 가능 부지 여부 등)과 교차 검증
+
+---
+
+## [Reproduce]
+
+- **GitHub repo URL:** 추가 필요 (현재 로컬 저장소 – GitHub 업로드 후 기재)
+
+- **Install steps:**
+
+  ```bash
+  # Python 환경
+  pip install pandas numpy matplotlib seaborn folium beautifulsoup4
+
+  # R 환경 (R 콘솔에서 실행)
+  install.packages(c("doParallel", "factoextra", "fpc", "mclust"))
+  ```
+
+- **Run command examples (실행 순서):**
+
+  ```text
+  STEP 1 [EDA & 전처리] – Python
+    eda/eda.ipynb
+    → 산출물: df_total_new.csv (eda/ 및 클러스터링/k-means clustering/ 에 저장)
+
+  STEP 2 [클러스터링] – R
+    클러스터링/k-means clustering/kmeans_final.R
+    → 주의: K-means 클러스터 번호는 실행마다 변동될 수 있음
+             결과 중심값 4개 변수(pop, traffic, ratio, live.space)의 합이 최대인
+             클러스터 번호를 확인 후, 코드 내 번호를 수정하여 실행
+
+  STEP 3 [병원 점수 & 랭킹] – Python
+    결과/병원선정/병원 후보 뽑기.ipynb
+    → 입력: hubo_total.csv, hubo.csv, hubo2.csv
+    → 산출물: 각 지역별 랭킹 DataFrame (필요 시 CSV 저장 코드 주석 해제)
+
+  STEP 4 [최종 시각화] – Python
+    eda/folium_present.ipynb
+    → 기존 감염병전문병원 4개소 위치 지도 마커 확인
+  ```
+
+- **Config path examples:** 별도 설정 파일 없음 (데이터 경로는 각 노트북/R 스크립트 상단 참고)
+
+- **Checkpoints / Artifacts:**
+  - `eda/df_total_new.csv`: EDA 전처리 완료 통합 데이터셋 (226개 시군구 × 6변수)
+  - `결과/병원선정/hubo_total.csv`: 클러스터 내 후보 병원 전국 풀
+  - `첨부파일/1. 전국.csv` ~ `18. 세종.csv`: 최종 권역별 후보 병원 랭킹 결과
+
+- **Docker usage:** 해당 없음
+
+---
+
+## [Project Structure]
+
+```
+cau2021statcontest/
+├── 보고서.pdf                          # 최종 분석 결과보고서 (27p)
+├── 팀 강한태세.pptx                    # 팀 발표자료
+├── LICENSE
+│
+├── eda/
+│   ├── eda.ipynb                       # [STEP 1] EDA 및 전처리 → df_total_new.csv
+│   ├── folium_present.ipynb            # [STEP 4] 기존/신규 후보 병원 지도 시각화
+│   ├── df_total_new.csv                # 전처리 완료 데이터 (시군구 × 6변수)
+│   └── hospital.csv                    # 병원 위치정보 (건강보험심사평가원)
+│
+├── 클러스터링/k-means clustering/
+│   ├── kmeans_final.R                  # [STEP 2] 권역별 K-means / Mclust 클러스터링
+│   └── df_total_new.csv                # eda/ 와 동일 (R 작업 디렉토리용 복사본)
+│
+├── 결과/병원선정/
+│   ├── 병원 후보 뽑기.ipynb            # [STEP 3] 병원 점수 산정 및 권역별 랭킹
+│   ├── readme.txt                      # K-means 재현 시 주의사항
+│   ├── hubo_total.csv                  # 클러스터 내 후보 병원 전국 풀
+│   ├── hubo.csv                        # 병원 위치 포함 후보 목록
+│   └── hubo2.csv                       # 결측치 제거 후 후보 목록
+│
+├── 첨부파일/
+│   ├── 1. 전국.csv                     # 전국 후보 병원 랭킹
+│   ├── 2. 서울.csv ~ 18. 세종.csv      # 권역별 후보 병원 랭킹 (17개 파일)
+│   └── ...
+│
+└── 참고자료/
+    ├── 보고서.pdf                      # (루트에 위치)
+    ├── DM2021F_9Clustering.pdf         # 클러스터링 방법론 참고 강의자료
+    ├── 국민건강보험 보건의료자원 현황 통계 분석집(2016년_2020년).pdf
+    ├── 감염병관리시설 평가에 관한 고시.pdf
+    ├── 2020년 9월 감염병 관리시설 평가지침.pdf
+    └── 감염병의 예방 및 관리에 관한 법률 시행령.pdf
 ```
 
-실행 예시:
+---
 
-```bash
-python main.py --config configs/exp.yaml
-```
+## [PDF/Slides Mapping]
 
-혹은
+- **Main slide deck(s):** `보고서.pdf` (27페이지, 2021년 11월 제출)
 
-```bash
-docker-compose up
-```
+- **Slide-to-README mapping:**
+
+  | 섹션 | 페이지 범위 | 내용 요약 |
+  |------|------------|----------|
+  | Problem statement | pp. 3–5 | 감염병전문병원 정의, 필요성, 현 4개소 공백 문제 |
+  | Data | pp. 6–9 | 분석 데이터 목록(5종), 상세 설명, 정제 방안 |
+  | Method / Architecture | pp. 10–13 | 3단계 분석 프로세스, 클러스터링 기법, 4개 변수 정의, 병원 점수 산식 |
+  | Experiment setup | pp. 14–23 | 시도별 EDA 기초통계량, 시각화 결과 |
+  | Results / Comparison | pp. 24–25 | 클러스터링 결과표(17개 지역), 최종 후보 병원 1순위 점수표 |
+  | Conclusion / Future work | pp. 26–27 | 활용방안(취약지 확인, 긴급 지정), 시사점(격차·음압병상 부족) |
+
+- **Numbers provenance:**
+  - 상관계수 r = 0.8485 → 보고서 p. 23
+  - 음압병실 비율 57.81% (2342/4051) → 보고서 p. 13, 참고자료 건보 통계
+  - 감염관련 전문의 비율 0.8607% → 보고서 p. 13, 참고자료 건보 통계
+  - 권역별 1순위 병원 점수 → 보고서 p. 25
+  - 53% 음압병상 10점 미만 → 보고서 p. 26
+
+- **Any missing slides / gaps:**
+  - 추가 필요: 각 지역 2·3순위 병원 상세 (첨부파일 CSV에 존재하나 보고서 미수록)
+  - 추가 필요: EDA 시각화 그래프 이미지 원본 (pp. 21–23은 이미지 전용 페이지로 텍스트 추출 불가)
 
 ---
 
-## 📁 6. Project Structure
+## [Citation & License]
 
-```
-├── data/
-├── src/
-├── configs/
-├── notebooks/
-├── results/
-└── README.md
-```
+- **Citation info:**
+  ```
+  강태영, 윤한세. (2021). 효율적인 감염병대응을 위한 권역별 감염병전문병원 선정.
+  중앙대학교 응용통계학과 경진대회 분석 결과보고서.
+  ```
 
----
+- **License:** MIT (저장소 내 `LICENSE` 파일 참고)
 
-## 🧩 7. Optional — Data & Hyperparams
-
-### Dataset
-- Source:
-- Size:
-- Preprocessing:
-
-### Hyperparameters (if ML)
-- Learning rate:
-- Batch size:
-- Epochs:
-
----
-
-## ⚠️ 8. Limitations & Future Work
-
-- Known limitations
-- Next directions
-
----
-
-## 📄 9. Citation (if research)
-
-```
-@misc{your2026project,
-  title={Project Title},
-  author={Your Name},
-  year={2026},
-  howpublished={GitHub repository}
-}
-```
-
----
-
-## 📝 10. License
-
-MIT / Apache / etc.
-
+- **Papers / links (참고자료):**
+  - 감염병의 예방 및 관리에 관한 법률 시행령 제1조의4: https://www.law.go.kr
+  - 질병관리청 (2020). 『2020년 9월 감염병 관리시설 평가지침』: https://library.nih.go.kr
+  - 감염병관리시설 평가에 관한 고시 제4조: https://www.law.go.kr
+  - 건강보험심사평가원. 『국민건강보험 보건의료자원 현황 통계』: https://www.hira.or.kr
+  - 한국교통연구원 국가교통DB. 『2019년 기준 교통접근성 지표』: https://www.ktdb.go.kr
+  - KOSIS 국가통계포털. 시군구별 주민등록인구: https://kosis.kr
